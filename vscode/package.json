@@ -1,0 +1,69 @@
+{
+  "name": "binx",
+  "displayName": "BinX",
+  "description": "BinX language support: highlighting, errors as you type, hover, go to definition, completion and formatting.",
+  "version": "0.1.0",
+  "publisher": "binx-lang",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/binx-lang/editors"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "languages": [
+      {
+        "id": "binx",
+        "aliases": [
+          "BinX",
+          "binx"
+        ],
+        "extensions": [
+          ".bx"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "binx",
+        "scopeName": "source.binx",
+        "path": "./syntaxes/binx.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "BinX",
+      "properties": {
+        "binx.path": {
+          "type": "string",
+          "default": "binx",
+          "description": "The binx command to run the language server with (`binx lsp`). A full path if binx isn't on your PATH."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "binx.restartServer",
+        "title": "BinX: Restart the language server"
+      }
+    ]
+  },
+  "scripts": {
+    "sync": "node sync.js",
+    "check": "node sync.js --check",
+    "package": "node sync.js && npx --yes @vscode/vsce package --allow-missing-repository -o binx.vsix",
+    "test": "node sync.js --check && node test.js"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

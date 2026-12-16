@@ -1,0 +1,4 @@
+sync.js
+*.vsix
+test.js
+.gitignore
