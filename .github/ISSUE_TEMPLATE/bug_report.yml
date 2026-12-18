@@ -1,0 +1,51 @@
+name: 🐞 Bug report
+description: "Something wrong in an editor: highlighting, errors, autocomplete, hover"
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! If `binx check` gives the same wrong answer, the problem is in the compiler: report it in binx-lang/compiler.
+
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: editor
+    attributes:
+      label: Editor
+      multiple: true
+      options:
+        - VS Code
+        - Neovim
+        - Helix
+        - Zed
+        - Sublime Text
+        - JetBrains
+        - Another editor
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: binx version
+      description: The output of `binx --version`.
+      placeholder: "binx 0.1.0 (editions 2026, 2027)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: program
+    attributes:
+      label: The code, and where the cursor was
+      description: Mark the cursor with `|` if it matters (for autocomplete or hover).
+      render: binx
+    validations:
+      required: false
