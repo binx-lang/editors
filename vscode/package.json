@@ -4,7 +4,7 @@
   "description": "BinX language support: highlighting, errors as you type, hover, go to definition, completion and formatting.",
   "version": "0.1.0",
   "publisher": "binx-lang",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "https://github.com/binx-lang/editors"

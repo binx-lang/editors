@@ -29,3 +29,7 @@ Any editor that speaks the Language Server Protocol can use `binx lsp` (it talks
   language-servers = ["binx"]
   ```
 - **Zed, Sublime Text (LSP package), JetBrains (LSP4IJ)**: add a language server with the command `binx lsp` for `.bx` files.
+
+## License
+
+Apache License, Version 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).
