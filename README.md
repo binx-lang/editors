@@ -25,7 +25,7 @@ Any editor that speaks the Language Server Protocol can use `binx lsp` (it talks
   name = "binx"
   scope = "source.binx"
   file-types = ["bx"]
-  comment-token = "#"
+  comment-token = "//"
   language-servers = ["binx"]
   ```
 - **Zed, Sublime Text (LSP package), JetBrains (LSP4IJ)**: add a language server with the command `binx lsp` for `.bx` files.
