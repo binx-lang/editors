@@ -5,6 +5,7 @@
   "fileTypes": ["bx"],
   "patterns": [
     { "include": "#comment" },
+    { "include": "#string-triple" },
     { "include": "#string-double" },
     { "include": "#string-single" },
     { "include": "#attribute" },
@@ -35,6 +36,23 @@
       ]
     },
     "setting": { "name": "storage.modifier.setting.binx", "match": "@[a-z_]+\\b" },
+    "string-triple": {
+      "name": "string.quoted.triple.binx",
+      "begin": "\"\"\"",
+      "end": "^\\s*\"\"\"",
+      "patterns": [
+        { "name": "constant.character.escape.binx", "match": "\\\\." },
+        {
+          "name": "meta.interpolation.binx",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": { "0": { "name": "punctuation.section.interpolation.begin.binx" } },
+          "endCaptures": { "0": { "name": "punctuation.section.interpolation.end.binx" } },
+          "contentName": "source.binx",
+          "patterns": [{ "include": "$self" }]
+        }
+      ]
+    },
     "string-double": {
       "name": "string.quoted.double.binx",
       "begin": "\"",
