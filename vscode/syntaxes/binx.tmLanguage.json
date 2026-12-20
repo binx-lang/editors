@@ -7,6 +7,7 @@
     { "include": "#comment" },
     { "include": "#string-double" },
     { "include": "#string-single" },
+    { "include": "#attribute" },
     { "include": "#setting" },
     { "include": "#declaration" },
     { "include": "#keyword" },
@@ -17,6 +18,15 @@
     { "include": "#operator" }
   ],
   "repository": {
+    "attribute": {
+      "comment": "#[Sensitive] above a field or a type",
+      "match": "(#\\[)([A-Za-z_][A-Za-z0-9_]*)(\\])",
+      "captures": {
+        "1": { "name": "punctuation.definition.annotation.binx" },
+        "2": { "name": "storage.type.annotation.binx" },
+        "3": { "name": "punctuation.definition.annotation.binx" }
+      }
+    },
     "comment": {
       "patterns": [
         { "name": "comment.block.binx", "begin": "/\\*", "end": "\\*/" },
