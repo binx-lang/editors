@@ -61,7 +61,7 @@
     "sync": "node sync.js",
     "check": "node sync.js --check",
     "package": "node sync.js && npx --yes @vscode/vsce package --allow-missing-repository -o binx.vsix",
-    "test": "node sync.js --check && node test.js"
+    "test": "node sync.js --check && node grammar.js && node test.js"
   },
   "dependencies": {
     "vscode-languageclient": "^9.0.1"
