@@ -1,0 +1,18 @@
+{
+  "id": "binx",
+  "name": "BinX",
+  "language": "BinX",
+  "description": "Errors as you type, completion, hover, go to definition and formatting, from the binx compiler",
+  "url": "https://github.com/binx-lang/editors",
+  "programArgs": {
+    "default": "binx lsp"
+  },
+  "fileTypeMappings": [
+    {
+      "fileType": {
+        "patterns": ["*.bx"]
+      },
+      "languageId": "binx"
+    }
+  ]
+}
