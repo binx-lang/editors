@@ -19,4 +19,19 @@ assert.equal(colored("fs.remove(path) catch _ {}"), 1);
 assert.equal(colored("let catch = 5"), 0);
 assert.equal(colored("print(catch + some)"), 0);
 assert.equal(colored("fn catch(x: Int) -> Int {"), 0);
-console.log("ok: the grammar colors catch where it's a keyword");
+
+// `select` and its `after` line: names everywhere else.
+const colors = (start, line) => {
+  const p = grammar.repository.keyword.patterns.find((p) => p.match.startsWith(start));
+  assert.ok(p, `${start} has a color`);
+  return (line.match(new RegExp(p.match, "g")) || []).length;
+};
+const [select, after] = ["\\bselect", "\\bafter"];
+assert.equal(colors(select, "    select {"), 1);
+assert.equal(colors(select, "let word = select { w = words.receive() -> w ?? \"\", after 100 -> \"late\" }"), 1);
+assert.equal(colors(select, "let picked = form.select(\"city\")"), 0);
+assert.equal(colors(after, "      after 5_000 -> print(\"late\")"), 1);
+assert.equal(colors(after, "      after turn % 2 -> {}"), 1);
+assert.equal(colors(after, "let after = before + 1"), 0);
+assert.equal(colors(after, "  after -> \"later\""), 0);
+console.log("ok: the grammar colors catch, select and after where they're keywords");

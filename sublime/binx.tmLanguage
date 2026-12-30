@@ -360,6 +360,18 @@
           <key>name</key>
           <string>keyword.control.binx</string>
           <key>match</key>
+          <string>\bselect(?=\s*\{)</string>
+        </dict>
+        <dict>
+          <key>name</key>
+          <string>keyword.control.binx</string>
+          <key>match</key>
+          <string>\bafter(?=\s+[\w(][^,"']*-&gt;)</string>
+        </dict>
+        <dict>
+          <key>name</key>
+          <string>keyword.control.binx</string>
+          <key>match</key>
           <string>(?&lt;=[\w)\]}"'?!]\s)catch(?=\s+[\w"'\[{(-])</string>
         </dict>
         <dict>
